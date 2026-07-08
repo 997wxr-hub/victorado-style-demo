@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Victorado — Website Style Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{ --blue:#14125C; --lime:#D9E82F; --bg:#F5F2E9; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:#14122a;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;}
+  .wrap{max-width:880px;width:100%;}
+  h1{font-size:clamp(28px,4vw,42px);color:var(--blue);margin-bottom:10px;}
+  p.lead{color:#555;margin-bottom:36px;font-size:15px;max-width:600px;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  a.card{display:block;background:#fff;border:1px solid #e6e1d3;border-radius:14px;padding:26px 24px;text-decoration:none;color:inherit;transition:transform .2s ease, box-shadow .2s ease;}
+  a.card:hover{transform:translateY(-4px);box-shadow:0 16px 30px -12px rgba(20,18,92,.25);}
+  a.card .n{display:inline-block;background:var(--blue);color:var(--lime);font-weight:800;font-size:11px;letter-spacing:.08em;padding:4px 10px;border-radius:999px;margin-bottom:14px;text-transform:uppercase;}
+  a.card h3{font-size:20px;color:var(--blue);margin-bottom:8px;}
+  a.card p{font-size:13.5px;color:#666;}
+  footer{margin-top:32px;font-size:12.5px;color:#888;}
+  @media (max-width:640px){ .grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Victorado — Website Style Directions</h1>
+    <p class="lead">Four proposed visual directions for Victor Ado's new commercial photography website, each keeping his signature blue + chartreuse palette while solving the current site's brand and usability issues. Click a direction to view the full mockup (desktop + mobile).</p>
+    <div class="grid">
+      <a class="card" href="direction-01-editorial-campaign.html">
+        <span class="n">Direction 01</span>
+        <h3>Editorial Campaign</h3>
+        <p>Restrained, magazine-grade storytelling with large-format imagery on a deep blue canvas.</p>
+      </a>
+      <a class="card" href="direction-02-bold-brand-identity.html">
+        <span class="n">Direction 02</span>
+        <h3>Bold Brand Identity</h3>
+        <p>Confident, high-contrast color blocking that turns blue + chartreuse into a bold brand asset.</p>
+      </a>
+      <a class="card" href="direction-03-cinematic-contrast.html">
+        <span class="n">Direction 03</span>
+        <h3>Cinematic Contrast</h3>
+        <p>Moody, high-contrast black &amp; white imagery with a fluorescent chartreuse spotlight accent.</p>
+      </a>
+      <a class="card" href="direction-04-clean-commercial-trust.html">
+        <span class="n">Direction 04</span>
+        <h3>Clean Commercial Trust</h3>
+        <p>Clean, minimal, and built for fast client trust — always-visible contact, categorized work.</p>
+      </a>
+    </div>
+    <footer>Prototype mockups · Images are placeholders · For internal review only</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VICTORADO — Direction 01 · Editorial Campaign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#14125C;
+    --blue-deep:#0D0B3E;
+    --lime:#D9E82F;
+    --cream:#F5F2E9;
+    --ink:#141221;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;}
+  h1,h2,h3,.serif{font-family:'Playfair Display',serif;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- SPEC PANEL ---------- */
+  .spec-panel{background:var(--blue);color:var(--cream);padding:64px 0 56px;}
+  .spec-panel .tag{display:inline-block;background:var(--lime);color:var(--blue-deep);font-weight:700;font-size:12px;letter-spacing:.1em;padding:6px 14px;border-radius:999px;text-transform:uppercase;margin-bottom:18px;}
+  .spec-panel h1{font-size:clamp(32px,5vw,52px);margin-bottom:8px;}
+  .spec-panel .sub{color:var(--lime);font-size:18px;font-weight:500;margin-bottom:32px;}
+  .spec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:8px;}
+  .spec-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:22px 24px;}
+  .spec-card h3{font-family:'Inter';font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin-bottom:10px;}
+  .spec-card p, .spec-card li{font-size:14.5px;color:rgba(245,242,233,.88);}
+  .spec-card ul{padding-left:18px;}
+  .swatches{display:flex;gap:10px;margin-top:10px;}
+  .sw{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.25);}
+
+  /* ---------- SITEMAP PANEL ---------- */
+  .sitemap-panel{background:var(--cream);padding:56px 0;}
+  .sitemap-panel h2{font-size:26px;margin-bottom:6px;color:var(--blue);}
+  .sitemap-panel .lead{color:#555;margin-bottom:28px;font-size:14.5px;max-width:640px;}
+  .pages{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+  .page-card{background:#fff;border:1px solid #e6e1d3;border-radius:10px;padding:16px;}
+  .page-card .num{font-family:'Playfair Display';font-size:22px;color:var(--lime-dark,#9aab00);color:var(--blue);opacity:.35;}
+  .page-card h4{font-size:14px;margin:6px 0 8px;color:var(--blue);}
+  .page-card ul{padding-left:16px;font-size:12px;color:#666;}
+  .page-card li{margin-bottom:2px;}
+
+  /* ---------- MOCKUP LABELS ---------- */
+  .section-title{padding:48px 0 18px;background:var(--cream);}
+  .section-title .wrap{display:flex;align-items:center;gap:10px;}
+  .section-title h2{font-size:20px;color:var(--blue);}
+  .section-title span.dot{width:10px;height:10px;background:var(--lime);border-radius:50%;display:inline-block;}
+
+  /* ---------- DESKTOP FRAME ---------- */
+  .stage{background:#e9e4d5;padding:40px 0 70px;}
+  .browser-frame{max-width:1160px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(20,18,92,.35);}
+  .browser-bar{background:#dedad0;padding:10px 16px;display:flex;gap:6px;}
+  .browser-bar span{width:11px;height:11px;border-radius:50%;background:#c7c2b4;}
+
+  .dmock{background:var(--blue);}
+  .dnav{display:flex;align-items:center;justify-content:space-between;padding:22px 40px;}
+  .dnav .logo{font-family:'Playfair Display';font-weight:900;letter-spacing:.04em;font-size:22px;color:var(--lime);}
+  .dnav ul{display:flex;gap:32px;list-style:none;}
+  .dnav a{color:var(--cream);text-decoration:none;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;}
+  .dnav .cta{border:1px solid var(--lime);color:var(--lime);padding:8px 18px;border-radius:999px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;}
+
+  .dhero{position:relative;height:520px;background:linear-gradient(180deg,rgba(13,11,62,.15),rgba(13,11,62,.85)),url('https://picsum.photos/seed/vc-editorial-hero/1400/900') center/cover;display:flex;align-items:flex-end;padding:48px 40px;}
+  .dhero .htext h1{color:#fff;font-size:48px;line-height:1.05;max-width:640px;}
+  .dhero .htext p{color:var(--lime);margin-top:12px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;}
+
+  .dintro{background:var(--cream);padding:56px 40px;display:flex;gap:60px;align-items:center;}
+  .dintro p{font-size:19px;color:var(--blue);max-width:560px;font-family:'Playfair Display';font-style:italic;line-height:1.5;}
+  .dintro .meta{font-size:12px;color:#777;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;}
+
+  .dgrid{background:var(--cream);padding:0 40px 60px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;}
+  .dgrid .cell{position:relative;aspect-ratio:3/4;overflow:hidden;}
+  .dgrid .cell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
+  .dgrid .cell:hover img{transform:scale(1.06);}
+  .dgrid .cell .cap{position:absolute;left:0;bottom:0;right:0;padding:14px;background:linear-gradient(0deg,rgba(13,11,62,.85),transparent);color:#fff;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:0;transition:opacity .3s;}
+  .dgrid .cell:hover .cap{opacity:1;}
+
+  .dbrands{background:var(--blue-deep);padding:34px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;}
+  .dbrands span{color:rgba(245,242,233,.55);font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;}
+
+  .dctA{background:var(--lime);padding:54px 40px;display:flex;align-items:center;justify-content:space-between;}
+  .dctA h3{font-family:'Playfair Display';font-size:30px;color:var(--blue-deep);max-width:460px;}
+  .dctA .btn{background:var(--blue-deep);color:var(--lime);padding:14px 26px;border-radius:999px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;}
+
+  .dfoot{background:var(--blue-deep);color:rgba(245,242,233,.6);padding:26px 40px;display:flex;justify-content:space-between;font-size:12px;}
+
+  /* ---------- MOBILE FRAME ---------- */
+  .phone-outer{display:flex;justify-content:center;margin-top:56px;}
+  .phone-frame{width:375px;border-radius:36px;border:10px solid #1c1a33;background:#1c1a33;box-shadow:0 30px 60px -20px rgba(20,18,92,.4);overflow:hidden;}
+  .phone-notch{height:22px;background:#1c1a33;position:relative;}
+  .phone-notch:after{content:'';position:absolute;left:50%;top:6px;transform:translateX(-50%);width:110px;height:14px;background:#000;border-radius:10px;}
+
+  .mmock{background:var(--blue);}
+  .mnav{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;}
+  .mnav .logo{font-family:'Playfair Display';font-weight:900;font-size:16px;color:var(--lime);}
+  .mnav .burger{display:flex;flex-direction:column;gap:4px;}
+  .mnav .burger span{width:20px;height:2px;background:var(--lime);display:block;}
+
+  .mhero{position:relative;height:360px;background:linear-gradient(180deg,rgba(13,11,62,.1),rgba(13,11,62,.9)),url('https://picsum.photos/seed/vc-editorial-hero/900/1200') center/cover;display:flex;align-items:flex-end;padding:24px;}
+  .mhero h1{color:#fff;font-size:28px;line-height:1.1;}
+  .mhero p{color:var(--lime);margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;}
+
+  .mintro{background:var(--cream);padding:28px 22px;}
+  .mintro p{font-family:'Playfair Display';font-style:italic;color:var(--blue);font-size:16px;line-height:1.5;}
+
+  .mgrid{background:var(--cream);padding:0 4px 30px;display:grid;grid-template-columns:1fr;gap:4px;}
+  .mgrid .cell{aspect-ratio:4/5;overflow:hidden;}
+  .mgrid .cell img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  .mbrands{background:var(--blue-deep);padding:18px 20px;display:flex;gap:16px;overflow-x:auto;}
+  .mbrands span{color:rgba(245,242,233,.6);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;white-space:nowrap;}
+
+  .mfoot{background:var(--blue-deep);color:rgba(245,242,233,.55);padding:18px 20px 90px;font-size:11px;}
+
+  .sticky-cta{position:sticky;bottom:0;background:var(--lime);color:var(--blue-deep);padding:14px;text-align:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;}
+
+  .note{max-width:1100px;margin:40px auto 0;padding:0 24px 60px;font-size:13px;color:#777;}
+  .note b{color:var(--blue);}
+</style>
+</head>
+<body>
+
+  <section class="spec-panel">
+    <div class="wrap">
+      <span class="tag">Direction 01</span>
+      <h1>Editorial Campaign</h1>
+      <p class="sub">Editorial-grade brand storytelling — like flipping through the ad pages of a high-end fashion magazine</p>
+      <div class="spec-grid">
+        <div class="spec-card">
+          <h3>Visual Tone</h3>
+          <p>Restrained, elevated, generous with white space. Photography is presented like artwork on a gallery wall — blue serves as the canvas, the imagery itself is the sole visual protagonist, and text stays as minimal as a magazine headline.</p>
+        </div>
+        <div class="spec-card">
+          <h3>Color Strategy</h3>
+          <p>Deep Prussian blue (#14125C) as the large-scale background canvas; chartreuse (#D9E82F) reserved for "spotlight" moments only — logo, tags, CTAs, hover feedback; warm off-white (#F5F2E9) carries body-copy sections to avoid reading fatigue.</p>
+          <div class="swatches">
+            <div class="sw" style="background:#14125C"></div>
+            <div class="sw" style="background:#D9E82F"></div>
+            <div class="sw" style="background:#F5F2E9"></div>
+            <div class="sw" style="background:#0D0B3E"></div>
+          </div>
+        </div>
+        <div class="spec-card">
+          <h3>Layout & Typography</h3>
+          <p>A vertical-scroll narrative built from large imagery; the homepage shows 1-2 hero images per screen with a minimal caption (client name / project type / year); the portfolio grid uses a 3:4 portrait ratio, echoing a magazine spread.</p>
+        </div>
+        <div class="spec-card">
+          <h3>Motion & Interaction</h3>
+          <ul>
+            <li>Images fade in gently on load (0.4s)</li>
+            <li>Subtle parallax between image and text while scrolling (8-15px)</li>
+            <li>Portfolio grid images scale up slightly on hover, with captions fading in</li>
+            <li><b>Horizontal auto-sliding is completely removed</b> — the entire site scrolls vertically</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sitemap-panel">
+    <div class="wrap">
+      <h2>Site Architecture & Page Structure</h2>
+      <p class="lead">5 top-level pages. Navigation and contact info stay pinned at the top of every page, directly solving the "hard to find contact info" problem.</p>
+      <div class="pages">
+        <div class="page-card">
+          <div class="num">01</div>
+          <h4>Home</h4>
+          <ul>
+            <li>Sticky nav + persistent contact button</li>
+            <li>Large hero image + one-line positioning statement</li>
+            <li>Magazine-style intro quote</li>
+            <li>Curated large-image portfolio stream (6-8 images)</li>
+            <li>Brand collaboration strip</li>
+            <li>CTA banner + footer</li>
+          </ul>
+        </div>
+        <div class="page-card">
+          <div class="num">02</div>
+          <h4>Works</h4>
+          <ul>
+            <li>Category nav: Advertising / Fashion / Beauty / Portrait</li>
+            <li>Portrait-format, large-image narrative grid</li>
+            <li>Click through to project detail</li>
+          </ul>
+        </div>
+        <div class="page-card">
+          <div class="num">03</div>
+          <h4>Project Detail</h4>
+          <ul>
+            <li>Client / Role / Year info</li>
+            <li>Full-screen continuous image scroll</li>
+            <li>Prev / next project navigation</li>
+          </ul>
+        </div>
+        <div class="page-card">
+          <div class="num">04</div>
+          <h4>About</h4>
+          <ul>
+            <li>Portrait photo + magazine-style bio copy</li>
+            <li>Brand / media collaboration list</li>
+            <li>One-line shooting philosophy</li>
+          </ul>
+        </div>
+        <div class="page-card">
+          <div class="num">05</div>
+          <h4>Contact</h4>
+          <ul>
+            <li>Email / phone shown in large type</li>
+            <li>Simple enquiry form</li>
+            <li>Instagram / social links</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-title"><div class="wrap"><span class="dot"></span><h2>Visual Mockup · Homepage (Desktop)</h2></div></div>
+  <div class="stage">
+    <div class="browser-frame">
+      <div class="browser-bar"><span></span><span></span><span></span></div>
+      <div class="dmock">
+        <div class="dnav">
+          <div class="logo">VICTORADO</div>
+          <ul><li><a href="#">Works</a></li><li><a href="#">About</a></li><li><a href="#">Journal</a></li></ul>
+          <div class="cta">Contact</div>
+        </div>
+        <div class="dhero">
+          <div class="htext">
+            <h1>Commercial &amp; Fashion Photography, Sydney</h1>
+            <p>Advertising — Fashion — Beauty — Portrait</p>
+          </div>
+        </div>
+        <div class="dintro">
+          <p>"Editorial-grade imagery for brands that want to be remembered — shot with light, story and a little bit of attitude."</p>
+          <div class="meta">Victor Ado<br>Sydney, AU</div>
+        </div>
+        <div class="dgrid">
+          <div class="cell"><img src="https://picsum.photos/seed/vc-ed-1/600/800"><div class="cap">Peppermayo — Campaign</div></div>
+          <div class="cell"><img src="https://picsum.photos/seed/vc-ed-2/600/800"><div class="cap">Beauty Editorial</div></div>
+          <div class="cell"><img src="https://picsum.photos/seed/vc-ed-3/600/800"><div class="cap">Pasduchas — Resort</div></div>
+          <div class="cell"><img src="https://picsum.photos/seed/vc-ed-4/600/800"><div class="cap">Fashion Portrait</div></div>
+        </div>
+        <div class="dbrands">
+          <span>Peppermayo</span><span>Pasduchas</span><span>Ally.</span><span>Adon Magazine</span>
+        </div>
+        <div class="dctA">
+          <h3>Have a shoot in mind? Let's talk.</h3>
+          <div class="btn">Start a project →</div>
+        </div>
+        <div class="dfoot"><span>© Victor Low / Victorado Creative</span><span>Instagram · LinkedIn · Email</span></div>
+      </div>
+    </div>
+
+    <div class="section-title" style="background:transparent;padding-top:0;"><div class="wrap"><span class="dot"></span><h2>Visual Mockup · Homepage (Mobile)</h2></div></div>
+    <div class="phone-outer">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="mmock">
+          <div class="mnav">
+            <div class="logo">VICTORADO</div>
+            <div class="burger"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mhero">
+            <h1>Commercial &amp; Fashion Photography</h1>
+            <p>Sydney, Australia</p>
+          </div>
+          <div class="mintro">
+            <p>"Editorial-grade imagery for brands that want to be remembered."</p>
+          </div>
+          <div class="mgrid">
+            <div class="cell"><img src="https://picsum.photos/seed/vc-ed-1/700/900"></div>
+            <div class="cell"><img src="https://picsum.photos/seed/vc-ed-2/700/900"></div>
+            <div class="cell"><img src="https://picsum.photos/seed/vc-ed-3/700/900"></div>
+          </div>
+          <div class="mbrands">
+            <span>Peppermayo</span><span>Pasduchas</span><span>Ally.</span><span>Adon</span>
+          </div>
+          <div class="mfoot">© Victor Low / Victorado Creative</div>
+          <div class="sticky-cta">✉ Contact Victor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note"><b>Note:</b> Images are placeholders (picsum.photos) and should be replaced with Victor's actual work before launch. Brand names (Peppermayo / Pasduchas / Ally. etc.) reflect collaborations previously shown on his Instagram — final usage requires confirmation with the photographer and the brands. The persistent mobile contact bar at the bottom is a fixed design element that solves the current site's "hard to find contact info" problem.</p>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VICTORADO — Direction 04 · Clean Commercial Trust</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#14125C;
+    --blue-soft:#DDE4F7;
+    --bg:#EEF1FA;
+    --lime:#CFE22A;
+    --white:#FFFFFF;
+    --ink:#181A2A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;}
+  h1,h2,h3{font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-.01em;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  .spec-panel{background:var(--blue);color:#fff;padding:64px 0 56px;}
+  .spec-panel .tag{display:inline-block;background:var(--lime);color:var(--blue);font-weight:800;font-size:12px;letter-spacing:.1em;padding:6px 14px;border-radius:999px;text-transform:uppercase;margin-bottom:18px;}
+  .spec-panel h1{font-size:clamp(30px,5vw,48px);margin-bottom:8px;}
+  .spec-panel .sub{color:var(--lime);font-size:17px;font-weight:500;margin-bottom:32px;}
+  .spec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:8px;}
+  .spec-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:22px 24px;}
+  .spec-card h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin-bottom:10px;}
+  .spec-card p, .spec-card li{font-size:14.5px;color:rgba(255,255,255,.85);font-weight:400;}
+  .spec-card ul{padding-left:18px;}
+  .swatches{display:flex;gap:10px;margin-top:10px;}
+  .sw{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.25);}
+
+  .sitemap-panel{background:var(--bg);padding:56px 0;}
+  .sitemap-panel h2{font-size:24px;margin-bottom:6px;color:var(--blue);}
+  .sitemap-panel .lead{color:#555;margin-bottom:28px;font-size:14.5px;max-width:640px;font-weight:400;}
+  .pages{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+  .page-card{background:#fff;border:1px solid #d7ddf0;border-radius:10px;padding:16px;}
+  .page-card .num{font-size:20px;color:var(--blue);opacity:.3;font-weight:800;}
+  .page-card h4{font-size:14px;margin:6px 0 8px;color:var(--blue);}
+  .page-card ul{padding-left:16px;font-size:12px;color:#666;font-weight:400;}
+  .page-card li{margin-bottom:2px;}
+
+  .section-title{padding:48px 0 18px;background:var(--bg);}
+  .section-title .wrap{display:flex;align-items:center;gap:10px;}
+  .section-title h2{font-size:19px;color:var(--blue);}
+  .section-title span.dot{width:10px;height:10px;background:var(--lime);border-radius:50%;display:inline-block;}
+
+  .stage{background:#dfe4f2;padding:40px 0 70px;}
+  .browser-frame{max-width:1160px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(20,18,92,.25);}
+  .browser-bar{background:#e7eaf5;padding:10px 16px;display:flex;gap:6px;}
+  .browser-bar span{width:11px;height:11px;border-radius:50%;background:#c9d0e8;}
+
+  .dmock{background:var(--white);}
+  .dnav{display:flex;align-items:center;justify-content:space-between;padding:20px 40px;border-bottom:1px solid #ecefF9;position:sticky;top:0;background:#fff;z-index:2;}
+  .dnav .logo{font-weight:900;letter-spacing:.01em;font-size:20px;color:var(--blue);}
+  .dnav ul{display:flex;gap:30px;list-style:none;}
+  .dnav a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:500;}
+  .dnav .contact-block{display:flex;align-items:center;gap:14px;}
+  .dnav .email{font-size:12.5px;color:var(--blue);font-weight:600;}
+  .dnav .cta{background:var(--lime);color:var(--blue);padding:9px 18px;border-radius:6px;font-size:12.5px;font-weight:700;}
+
+  .dhero{padding:70px 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--blue-soft);}
+  .dhero h1{font-size:42px;color:var(--blue);line-height:1.15;margin-bottom:18px;}
+  .dhero p{font-size:15px;color:#3d4166;max-width:420px;margin-bottom:24px;font-weight:400;}
+  .dhero .btnrow{display:flex;gap:12px;}
+  .dhero .btn1{background:var(--blue);color:#fff;padding:13px 22px;border-radius:6px;font-size:13px;font-weight:700;}
+  .dhero .btn2{border:1px solid var(--blue);color:var(--blue);padding:13px 22px;border-radius:6px;font-size:13px;font-weight:700;}
+  .dhero .himg{height:340px;background:url('https://picsum.photos/seed/vc-clean-hero/900/700') center/cover;border-radius:10px;}
+
+  .dtrust{padding:36px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;border-bottom:1px solid #ecefF9;}
+  .dtrust .label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8a8fb0;font-weight:600;}
+  .dtrust .logos{display:flex;gap:28px;}
+  .dtrust .logos span{font-weight:800;color:#3d4166;font-size:14px;opacity:.7;}
+
+  .dcats{padding:50px 40px 0;}
+  .dcats h2{font-size:24px;color:var(--blue);margin-bottom:6px;}
+  .dcats .filters{display:flex;gap:10px;margin:18px 0 26px;}
+  .dcats .filters span{padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid #d7ddf0;color:#3d4166;}
+  .dcats .filters span.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+
+  .dgrid{padding:0 40px 60px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .dgrid .cell{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #ecefF9;}
+  .dgrid .cell img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;}
+  .dgrid .cell .info{padding:14px 16px;}
+  .dgrid .cell .info h4{font-size:13.5px;color:var(--blue);margin-bottom:2px;}
+  .dgrid .cell .info p{font-size:11.5px;color:#888;font-weight:400;}
+
+  .dctA{background:var(--blue);padding:56px 40px;display:flex;align-items:center;justify-content:space-between;border-radius:16px;margin:0 40px 50px;}
+  .dctA h3{color:#fff;font-size:26px;max-width:440px;}
+  .dctA .btn{background:var(--lime);color:var(--blue);padding:14px 24px;border-radius:6px;font-size:13px;font-weight:700;white-space:nowrap;}
+
+  .dfoot{padding:26px 40px;display:flex;justify-content:space-between;font-size:12px;color:#8a8fb0;border-top:1px solid #ecefF9;}
+
+  /* mobile */
+  .phone-outer{display:flex;justify-content:center;margin-top:56px;}
+  .phone-frame{width:375px;border-radius:36px;border:10px solid #14125C;background:#14125C;box-shadow:0 30px 60px -20px rgba(20,18,92,.3);overflow:hidden;}
+  .phone-notch{height:22px;background:#14125C;position:relative;}
+  .phone-notch:after{content:'';position:absolute;left:50%;top:6px;transform:translateX(-50%);width:110px;height:14px;background:#000;border-radius:10px;}
+
+  .mmock{background:#fff;}
+  .mnav{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #ecefF9;}
+  .mnav .logo{font-weight:900;font-size:16px;color:var(--blue);}
+  .mnav .burger{display:flex;flex-direction:column;gap:4px;}
+  .mnav .burger span{width:20px;height:2px;background:var(--blue);display:block;}
+
+  .mhero{background:var(--blue-soft);padding:28px 20px;}
+  .mhero h1{font-size:26px;color:var(--blue);line-height:1.2;margin-bottom:12px;}
+  .mhero p{font-size:13px;color:#3d4166;margin-bottom:18px;font-weight:400;}
+  .mhero .btnrow{display:flex;gap:10px;margin-bottom:18px;}
+  .mhero .btn1{background:var(--blue);color:#fff;padding:11px 16px;border-radius:6px;font-size:12px;font-weight:700;}
+  .mhero .btn2{border:1px solid var(--blue);color:var(--blue);padding:11px 16px;border-radius:6px;font-size:12px;font-weight:700;}
+  .mhero .himg{height:200px;background:url('https://picsum.photos/seed/vc-clean-hero/700/500') center/cover;border-radius:10px;}
+
+  .mtrust{padding:18px 20px;display:flex;gap:18px;overflow-x:auto;border-bottom:1px solid #ecefF9;}
+  .mtrust span{font-weight:800;color:#3d4166;font-size:12px;opacity:.7;white-space:nowrap;}
+
+  .mcats{padding:24px 20px 0;}
+  .mcats h2{font-size:19px;color:var(--blue);margin-bottom:12px;}
+  .mcats .filters{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;}
+  .mcats .filters span{padding:7px 14px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid #d7ddf0;color:#3d4166;white-space:nowrap;}
+  .mcats .filters span.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+
+  .mgrid{padding:0 20px 26px;display:flex;flex-direction:column;gap:16px;}
+  .mgrid .cell{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #ecefF9;}
+  .mgrid .cell img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;}
+  .mgrid .cell .info{padding:12px 14px;}
+  .mgrid .cell .info h4{font-size:13px;color:var(--blue);}
+  .mgrid .cell .info p{font-size:11px;color:#888;font-weight:400;}
+
+  .mfoot{padding:18px 20px 90px;font-size:11px;color:#8a8fb0;}
+
+  .sticky-cta{position:sticky;bottom:0;background:var(--blue);color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;}
+  .sticky-cta .go{background:var(--lime);color:var(--blue);padding:8px 14px;border-radius:6px;font-weight:700;font-size:11.5px;}
+
+  .note{max-width:1100px;margin:40px auto 0;padding:0 24px 60px;font-size:13px;color:#555;}
+  .note b{color:var(--blue);}
+</style>
+</head>
+<body>
+
+  <section class="spec-panel">
+    <div class="wrap">
+      <span class="tag">Direction 04</span>
+      <h1>Clean Commercial Trust</h1>
+      <p class="sub">Clean commercial minimalism — a trust-building site designed specifically for brand and agency decision-makers</p>
+      <div class="spec-grid">
+        <div class="spec-card">
+          <h3>Visual Tone</h3>
+          <p>Professional, clear, highly trustworthy. Of the four directions, this is the only one directly optimized for the core pain point of "the current site can't support client acquisition" — helping brands understand within 30 seconds that "this person is credible and can handle commercial briefs."</p>
+        </div>
+        <div class="spec-card">
+          <h3>Color Strategy</h3>
+          <p>Blue is softened into a pale blue-grey (#DDE4F7) used as section backgrounds; deep blue (#14125C) is reserved for headline text and key buttons; chartreuse (#CFE22A) is the site's single accent color, appearing only on buttons and key highlights — generous white space lets the work speak for itself.</p>
+          <div class="swatches">
+            <div class="sw" style="background:#14125C"></div>
+            <div class="sw" style="background:#CFE22A"></div>
+            <div class="sw" style="background:#DDE4F7"></div>
+            <div class="sw" style="background:#EEF1FA"></div>
+          </div>
+        </div>
+        <div class="spec-card">
+          <h3>Layout & Typography</h3>
+          <p>A persistent top navigation bar with email + contact button always visible (remains fixed after scrolling); works are categorized by Advertising / Fashion / Beauty / Portrait in a card-based grid with project info; the homepage includes a "trusted by" brand logo strip to build credibility.</p>
+        </div>
+        <div class="spec-card">
+          <h3>Motion & Interaction</h3>
+          <ul>
+            <li>Minimal motion: progressive image loading, no flashy animation</li>
+            <li>Prioritizes load speed and smooth browsing, especially mobile touch experience</li>
+            <li>Buttons lift slightly with a shadow on hover</li>
+            <li>Persistent mobile contact bar with one-tap call / email</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sitemap-panel">
+    <div class="wrap">
+      <h2>Site Architecture & Page Structure</h2>
+      <p class="lead">The information architecture centers on "decision efficiency": the fastest path for a brand visitor is Homepage value proposition → relevant category of work → direct contact, minimizing unnecessary detours.</p>
+      <div class="pages">
+        <div class="page-card">
+          <div class="num">01</div>
+          <h4>Home</h4>
+          <ul>
+            <li>Persistent nav + email + CTA</li>
+            <li>Value-proposition headline + button group</li>
+            <li>Trusted-by brand logo strip</li>
+            <li>Categorized work preview grid</li>
+            <li>Large color-block CTA</li>
+          </ul>
+        </div>
+        <div class="page-card">
+          <div class="num">02</div>
+          <h4>Works</h4>
+          <ul>
+            <li>Four filter tags</li>
+            <li>Card-based grid with project info</li>
+            <li>Click through to detail page</li>
+          </ul>
+        </div>
+        <div class="page-card">
+          <div class="num">03</div>
+          <h4>Project Detail</h4>
+          <ul>
+            <li>Client / Scope / Year</li>
+            <li>Text and image side-by-side narrative</li>
+            <li>"Book a shoot" CTA at the bottom</li>
+          </ul>
+        </div>
+        <div class="page-card">
+          <div class="num">04</div>
+          <h4>About</h4>
+          <ul>
+            <li>Professional bio + service scope</li>
+            <li>Brand / media collaboration list</li>
+            <li>Brief shooting process overview</li>
+          </ul>
+        </div>
+        <div class="page-card">
+          <div class="num">05</div>
+          <h4>Contact</h4>
+          <ul>
+            <li>Email / phone / Instagram shown directly</li>
+            <li>Enquiry form (budget / availability)</li>
+            <li>Response-time note (builds trust)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-title"><div class="wrap"><span class="dot"></span><h2>Visual Mockup · Homepage (Desktop)</h2></div></div>
+  <div class="stage">
+    <div class="browser-frame">
+      <div class="browser-bar"><span></span><span></span><span></span></div>
+      <div class="dmock">
+        <div class="dnav">
+          <div class="logo">VICTORADO</div>
+          <ul><li><a href="#">Works</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul>
+          <div class="contact-block">
+            <span class="email">hello@victoradocreative.com</span>
+            <div class="cta">Enquire Now</div>
+          </div>
+        </div>
+        <div class="dhero">
+          <div>
+            <h1>Commercial Photography for Brands That Mean Business</h1>
+            <p>Sydney-based photographer specialising in advertising, fashion campaigns, beauty &amp; commercial work.</p>
+            <div class="btnrow">
+              <div class="btn1">View Works</div>
+              <div class="btn2">Get in Touch</div>
+            </div>
+          </div>
+          <div class="himg"></div>
+        </div>
+        <div class="dtrust">
+          <span class="label">Trusted by</span>
+          <div class="logos"><span>Peppermayo</span><span>Pasduchas</span><span>Ally.</span><span>Adon Magazine</span></div>
+        </div>
+        <div class="dcats">
+          <h2>Selected Works</h2>
+          <div class="filters"><span class="on">All</span><span>Advertising</span><span>Fashion</span><span>Beauty</span><span>Portrait</span></div>
+        </div>
+        <div class="dgrid">
+          <div class="cell"><img src="https://picsum.photos/seed/vc-clean-1/500/625"><div class="info"><h4>Peppermayo — Summer Campaign</h4><p>Fashion · Advertising</p></div></div>
+          <div class="cell"><img src="https://picsum.photos/seed/vc-clean-2/500/625"><div class="info"><h4>Beauty Editorial Series</h4><p>Beauty</p></div></div>
+          <div class="cell"><img src="https://picsum.photos/seed/vc-clean-3/500/625"><div class="info"><h4>Pasduchas — Resort Collection</h4><p>Fashion</p></div></div>
+        </div>
+        <div class="dctA">
+          <h3>Ready to brief your next campaign?</h3>
+          <div class="btn">Start a project →</div>
+        </div>
+        <div class="dfoot"><span>© Victor Low / Victorado Creative Pty Ltd</span><span>Instagram · LinkedIn · Email</span></div>
+      </div>
+    </div>
+
+    <div class="section-title" style="background:transparent;padding-top:0;"><div class="wrap"><span class="dot"></span><h2>Visual Mockup · Homepage (Mobile)</h2></div></div>
+    <div class="phone-outer">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="mmock">
+          <div class="mnav">
+            <div class="logo">VICTORADO</div>
+            <div class="burger"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mhero">
+            <h1>Commercial Photography for Brands That Mean Business</h1>
+            <p>Sydney — Advertising, Fashion, Beauty &amp; Commercial.</p>
+            <div class="btnrow">
+              <div class="btn1">View Works</div>
+              <div class="btn2">Contact</div>
+            </div>
+            <div class="himg"></div>
+          </div>
+          <div class="mtrust">
+            <span>Peppermayo</span><span>Pasduchas</span><span>Ally.</span><span>Adon</span>
+          </div>
+          <div class="mcats">
+            <h2>Selected Works</h2>
+            <div class="filters"><span class="on">All</span><span>Advertising</span><span>Fashion</span><span>Beauty</span><span>Portrait</span></div>
+          </div>
+          <div class="mgrid">
+            <div class="cell"><img src="https://picsum.photos/seed/vc-clean-1/500/625"><div class="info"><h4>Peppermayo — Summer Campaign</h4><p>Fashion · Advertising</p></div></div>
+            <div class="cell"><img src="https://picsum.photos/seed/vc-clean-2/500/625"><div class="info"><h4>Beauty Editorial Series</h4><p>Beauty</p></div></div>
+          </div>
+          <div class="mfoot">© Victor Low / Victorado Creative Pty Ltd</div>
+          <div class="sticky-cta"><span>📩 hello@victoradocreative.com</span><span class="go">Call</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note"><b>Note:</b> This direction takes "always-visible contact info" to the extreme — on desktop the email is printed directly in the nav bar, and on mobile a persistent bottom contact bar includes one-tap call / email buttons, specifically solving the current site's "hard to find contact info" problem. The brand logo strip is a trust signal and requires confirmation with the photographer on which real collaborations can be displayed.</p>
+
+</body>
+</html>

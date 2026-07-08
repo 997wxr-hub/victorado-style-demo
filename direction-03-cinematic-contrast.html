@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VICTORADO — Direction 03 · Cinematic Contrast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0A0930;
+    --night-deep:#050418;
+    --lime:#E4FF3A;
+    --lime-dim:#9DB01E;
+    --paper:#EDEAE0;
+    --ink:#141221;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;}
+  h1,h2,h3,.serif{font-family:'Bodoni Moda',serif;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  .spec-panel{background:var(--night);color:var(--paper);padding:64px 0 56px;}
+  .spec-panel .tag{display:inline-block;background:var(--lime);color:var(--night-deep);font-weight:800;font-size:12px;letter-spacing:.1em;padding:6px 14px;border-radius:999px;text-transform:uppercase;margin-bottom:18px;}
+  .spec-panel h1{font-size:clamp(32px,5vw,54px);font-style:italic;font-weight:700;margin-bottom:8px;color:#fff;text-shadow:0 0 30px rgba(228,255,58,.25);}
+  .spec-panel .sub{color:var(--lime);font-size:18px;font-weight:500;margin-bottom:32px;}
+  .spec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:8px;}
+  .spec-card{background:rgba(255,255,255,.04);border:1px solid rgba(228,255,58,.15);border-radius:12px;padding:22px 24px;}
+  .spec-card h3{font-family:'Inter';font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin-bottom:10px;}
+  .spec-card p, .spec-card li{font-size:14.5px;color:rgba(237,234,224,.82);}
+  .spec-card ul{padding-left:18px;}
+  .swatches{display:flex;gap:10px;margin-top:10px;}
+  .sw{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.2);}
+
+  .sitemap-panel{background:var(--paper);padding:56px 0;}
+  .sitemap-panel h2{font-size:26px;margin-bottom:6px;color:var(--night);}
+  .sitemap-panel .lead{color:#555;margin-bottom:28px;font-size:14.5px;max-width:640px;}
+  .pages{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+  .page-card{background:#fff;border:1px solid #ddd8c8;border-radius:10px;padding:16px;}
+  .page-card .num{font-family:'Bodoni Moda';font-style:italic;font-size:22px;color:var(--night);opacity:.35;}
+  .page-card h4{font-size:14px;margin:6px 0 8px;color:var(--night);}
+  .page-card ul{padding-left:16px;font-size:12px;color:#666;}
+  .page-card li{margin-bottom:2px;}
+
+  .section-title{padding:48px 0 18px;background:var(--paper);}
+  .section-title .wrap{display:flex;align-items:center;gap:10px;}
+  .section-title h2{font-size:20px;color:var(--night);}
+  .section-title span.dot{width:10px;height:10px;background:var(--lime);border-radius:50%;display:inline-block;box-shadow:0 0 10px var(--lime);}
+
+  .stage{background:#111;padding:40px 0 70px;}
+  .browser-frame{max-width:1160px;margin:0 auto;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(228,255,58,.15);}
+  .browser-bar{background:#1a1a1a;padding:10px 16px;display:flex;gap:6px;}
+  .browser-bar span{width:11px;height:11px;border-radius:50%;background:#333;}
+
+  .dmock{background:var(--night);}
+  .dnav{display:flex;align-items:center;justify-content:space-between;padding:22px 40px;}
+  .dnav .logo{font-family:'Bodoni Moda';font-style:italic;font-weight:700;letter-spacing:.04em;font-size:22px;color:#fff;}
+  .dnav ul{display:flex;gap:32px;list-style:none;}
+  .dnav a{color:rgba(237,234,224,.75);text-decoration:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;}
+  .dnav .cta{border:1px solid var(--lime);color:var(--lime);padding:8px 18px;border-radius:2px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;text-shadow:0 0 8px rgba(228,255,58,.6);}
+
+  .dhero{position:relative;height:560px;background:linear-gradient(180deg,rgba(5,4,24,.2),rgba(5,4,24,.92)),url('https://picsum.photos/seed/vc-cine-hero/1400/900') center/cover;filter:grayscale(1) contrast(1.2) brightness(.85);display:flex;align-items:flex-end;padding:50px;}
+  .dhero-overlay{position:absolute;inset:0;display:flex;align-items:flex-end;padding:50px;}
+  .dhero-overlay h1{color:#fff;font-style:italic;font-size:46px;line-height:1.05;text-shadow:0 0 24px rgba(228,255,58,.35);}
+  .dhero-overlay p{color:var(--lime);margin-top:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;}
+  .dhero-arrows{position:absolute;right:50px;bottom:50px;display:flex;gap:10px;}
+  .dhero-arrows span{width:38px;height:38px;border:1px solid rgba(228,255,58,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--lime);font-size:16px;}
+
+  .dfilm{background:#000;padding:14px 40px;display:flex;gap:8px;overflow-x:auto;}
+  .dfilm .f{width:90px;height:64px;flex:none;filter:grayscale(1) contrast(1.1);opacity:.55;border-bottom:2px solid transparent;object-fit:cover;}
+  .dfilm .f.active{opacity:1;border-color:var(--lime);}
+
+  .dstory{background:var(--night);padding:56px 40px;display:flex;gap:60px;align-items:center;}
+  .dstory p{font-size:20px;color:#fff;max-width:560px;font-family:'Bodoni Moda';font-style:italic;line-height:1.5;}
+  .dstory .meta{font-size:11px;color:var(--lime);text-transform:uppercase;letter-spacing:.15em;white-space:nowrap;}
+
+  .dgrid{background:var(--night-deep);padding:0 40px 60px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+  .dgrid .cell{position:relative;aspect-ratio:4/5;overflow:hidden;}
+  .dgrid .cell img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.2) brightness(.9);transition:filter .4s ease,transform .5s ease;}
+  .dgrid .cell:hover img{filter:grayscale(0.2) contrast(1.15) brightness(1);transform:scale(1.04);}
+  .dgrid .cell .cap{position:absolute;left:0;bottom:0;right:0;padding:14px;background:linear-gradient(0deg,rgba(5,4,24,.9),transparent);color:var(--lime);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+
+  .dctA{background:#000;padding:60px 40px;text-align:center;border-top:1px solid rgba(228,255,58,.15);}
+  .dctA h3{font-family:'Bodoni Moda';font-style:italic;font-size:30px;color:#fff;text-shadow:0 0 20px rgba(228,255,58,.3);margin-bottom:20px;}
+  .dctA .btn{display:inline-block;background:transparent;border:1px solid var(--lime);color:var(--lime);padding:14px 28px;border-radius:2px;font-size:12px;text-transform:uppercase;letter-spacing:.15em;}
+
+  .dfoot{background:var(--night-deep);color:rgba(237,234,224,.5);padding:26px 40px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.05em;}
+
+  /* mobile */
+  .phone-outer{display:flex;justify-content:center;margin-top:56px;}
+  .phone-frame{width:375px;border-radius:36px;border:10px solid #000;background:#000;box-shadow:0 30px 70px -20px rgba(228,255,58,.2);overflow:hidden;}
+  .phone-notch{height:22px;background:#000;position:relative;}
+  .phone-notch:after{content:'';position:absolute;left:50%;top:6px;transform:translateX(-50%);width:110px;height:14px;background:#111;border-radius:10px;}
+
+  .mmock{background:var(--night);}
+  .mnav{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;}
+  .mnav .logo{font-family:'Bodoni Moda';font-style:italic;font-size:16px;color:#fff;}
+  .mnav .burger{display:flex;flex-direction:column;gap:4px;}
+  .mnav .burger span{width:20px;height:2px;background:var(--lime);display:block;}
+
+  .mhero{position:relative;height:400px;background:linear-gradient(180deg,rgba(5,4,24,.1),rgba(5,4,24,.92)),url('https://picsum.photos/seed/vc-cine-hero/900/1200') center/cover;filter:grayscale(1) contrast(1.2) brightness(.85);display:flex;align-items:flex-end;padding:24px;}
+  .mhero-overlay{position:absolute;inset:0;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;}
+  .mhero-overlay h1{color:#fff;font-style:italic;font-size:28px;line-height:1.1;text-shadow:0 0 20px rgba(228,255,58,.3);}
+  .mhero-overlay p{color:var(--lime);margin-top:8px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;}
+  .mhero-arrows{position:absolute;right:16px;bottom:16px;display:flex;gap:8px;}
+  .mhero-arrows span{width:30px;height:30px;border:1px solid rgba(228,255,58,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--lime);font-size:13px;}
+
+  .mfilm{background:#000;padding:10px 16px;display:flex;gap:6px;overflow-x:auto;}
+  .mfilm .f{width:60px;height:44px;flex:none;filter:grayscale(1);opacity:.5;object-fit:cover;}
+  .mfilm .f.active{opacity:1;outline:2px solid var(--lime);}
+
+  .mstory{background:var(--night);padding:26px 22px;}
+  .mstory p{font-family:'Bodoni Moda';font-style:italic;color:#fff;font-size:16px;line-height:1.5;}
+
+  .mgrid{background:var(--night-deep);padding:0 4px 30px;display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+  .mgrid .cell{aspect-ratio:4/5;overflow:hidden;}
+  .mgrid .cell img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.2) brightness(.9);}
+
+  .mfoot{background:var(--night-deep);color:rgba(237,234,224,.45);padding:18px 20px 90px;font-size:10px;}
+
+  .sticky-cta{position:sticky;bottom:0;background:#000;border-top:1px solid var(--lime);color:var(--lime);padding:14px;text-align:center;font-size:11px;letter-spacing:.15em;text-transform:uppercase;}
+
+  .note{max-width:1100px;margin:40px auto 0;padding:0 24px 60px;font-size:13px;color:#555;}
+  .note b{color:var(--night);}
+</style>
+</head>
+<body>
+
+  <section class="spec-panel">
+    <div class="wrap">
+      <span class="tag">Direction 03</span>
+      <h1>Cinematic Contrast</h1>
+      <p class="sub">Hard-light, cinematic mood — echoing his black-and-white menswear editorials and advertising-grade hard lighting</p>
+      <div class="spec-grid">
+        <div class="spec-card">
+          <h3>Visual Tone</h3>
+          <p>Moody, elevated, tense. The entire site is anchored by black-and-white / high-contrast imagery; blue is pushed to a near-black midnight tone, and chartreuse becomes a single fluorescent accent — like a spotlight cast on the work.</p>
+        </div>
+        <div class="spec-card">
+          <h3>Color Strategy</h3>
+          <p>Midnight blue (#0A0930) and near-black (#050418) as the primary backgrounds; fluorescent chartreuse (#E4FF3A) used only for headline outlines, hover glow, links and nav accents, creating a "single beam of light in a dark room" effect; portfolio images are uniformly graded in grayscale + high contrast to blend with the background.</p>
+          <div class="swatches">
+            <div class="sw" style="background:#0A0930"></div>
+            <div class="sw" style="background:#E4FF3A"></div>
+            <div class="sw" style="background:#050418"></div>
+            <div class="sw" style="background:#000000"></div>
+          </div>
+        </div>
+        <div class="spec-card">
+          <h3>Layout & Typography</h3>
+          <p>Full-screen immersive image viewing with text overlaid directly on images, backed by a semi-transparent bar for legibility; homepage image switching uses left/right arrow clicks (no autoplay), with a film-strip thumbnail bar below for easy navigation.</p>
+        </div>
+        <div class="spec-card">
+          <h3>Motion & Interaction</h3>
+          <ul>
+            <li>Image transitions use a dissolve rather than a slide</li>
+            <li>Grayscale-to-color micro-reveal on hover, with a fluorescent glow on headlines</li>
+            <li>Text gently floats up from the bottom on entry</li>
+            <li>Subtle cursor-glow effect that follows mouse movement</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sitemap-panel">
+    <div class="wrap">
+      <h2>Site Architecture & Page Structure</h2>
+      <p class="lead">Emphasizes an immersive viewing experience — well suited for high-end fashion / beauty projects that rely on "mood" to persuade clients.</p>
+      <div class="pages">
+        <div class="page-card">
+          <div class="num">01</div>
+          <h4>Home</h4>
+          <ul>
+            <li>Dark nav + fluorescent CTA</li>
+            <li>Full-screen black-and-white hero + left/right arrows</li>
+            <li>Film-strip thumbnail bar</li>
+            <li>Curated portfolio grid</li>
+          </ul>
+        </div>
+        <div class="page-card">
+          <div class="num">02</div>
+          <h4>Works</h4>
+          <ul>
+            <li>Fashion / Beauty / Campaign toggle</li>
+            <li>Immersive viewing mode</li>
+            <li>Grayscale-to-color micro-reveal</li>
+          </ul>
+        </div>
+        <div class="page-card">
+          <div class="num">03</div>
+          <h4>Project Detail</h4>
+          <ul>
+            <li>Full-screen image carousel</li>
+            <li>Text overlaid on a semi-transparent bar</li>
+            <li>Click-arrow navigation, no autoplay</li>
+          </ul>
+        </div>
+        <div class="page-card">
+          <div class="num">04</div>
+          <h4>About</h4>
+          <ul>
+            <li>Moody portrait + fluorescent signature-style heading</li>
+            <li>Shooting philosophy copy</li>
+            <li>Media / collaboration history</li>
+          </ul>
+        </div>
+        <div class="page-card">
+          <div class="num">05</div>
+          <h4>Contact</h4>
+          <ul>
+            <li>Black background + large fluorescent email</li>
+            <li>Minimal form</li>
+            <li>Persistent contact bar (mobile)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-title"><div class="wrap"><span class="dot"></span><h2>Visual Mockup · Homepage (Desktop)</h2></div></div>
+  <div class="stage">
+    <div class="browser-frame">
+      <div class="browser-bar"><span></span><span></span><span></span></div>
+      <div class="dmock">
+        <div class="dnav">
+          <div class="logo">Victorado</div>
+          <ul><li><a href="#">Works</a></li><li><a href="#">About</a></li><li><a href="#">Journal</a></li></ul>
+          <div class="cta">Contact</div>
+        </div>
+        <div class="dhero">
+          <div class="dhero-overlay">
+            <div>
+              <h1>Light. Contrast. Story.</h1>
+              <p>Sydney — Commercial &amp; Fashion Photography</p>
+            </div>
+          </div>
+          <div class="dhero-arrows"><span>‹</span><span>›</span></div>
+        </div>
+        <div class="dfilm">
+          <img class="f active" src="https://picsum.photos/seed/vc-cine-1/200/140">
+          <img class="f" src="https://picsum.photos/seed/vc-cine-2/200/140">
+          <img class="f" src="https://picsum.photos/seed/vc-cine-3/200/140">
+          <img class="f" src="https://picsum.photos/seed/vc-cine-4/200/140">
+          <img class="f" src="https://picsum.photos/seed/vc-cine-5/200/140">
+        </div>
+        <div class="dstory">
+          <p>"A quiet obsession with light and contrast — turning commercial briefs into something worth looking at twice."</p>
+          <div class="meta">Victor Ado<br>Sydney, AU</div>
+        </div>
+        <div class="dgrid">
+          <div class="cell"><img src="https://picsum.photos/seed/vc-cine-6/500/620"><div class="cap">Fashion — B&amp;W Series</div></div>
+          <div class="cell"><img src="https://picsum.photos/seed/vc-cine-7/500/620"><div class="cap">Campaign — Menswear</div></div>
+          <div class="cell"><img src="https://picsum.photos/seed/vc-cine-8/500/620"><div class="cap">Portrait Study</div></div>
+        </div>
+        <div class="dctA">
+          <h3>Let's shoot something worth remembering.</h3>
+          <div class="btn">Enquire →</div>
+        </div>
+        <div class="dfoot"><span>© Victor Low / Victorado Creative</span><span>Instagram · LinkedIn · Email</span></div>
+      </div>
+    </div>
+
+    <div class="section-title" style="background:transparent;padding-top:0;"><div class="wrap"><span class="dot"></span><h2>Visual Mockup · Homepage (Mobile)</h2></div></div>
+    <div class="phone-outer">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="mmock">
+          <div class="mnav">
+            <div class="logo">Victorado</div>
+            <div class="burger"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mhero">
+            <div class="mhero-overlay">
+              <h1>Light. Contrast.<br>Story.</h1>
+              <p>Sydney — Commercial Photography</p>
+            </div>
+            <div class="mhero-arrows"><span>‹</span><span>›</span></div>
+          </div>
+          <div class="mfilm">
+            <img class="f active" src="https://picsum.photos/seed/vc-cine-1/160/120">
+            <img class="f" src="https://picsum.photos/seed/vc-cine-2/160/120">
+            <img class="f" src="https://picsum.photos/seed/vc-cine-3/160/120">
+            <img class="f" src="https://picsum.photos/seed/vc-cine-4/160/120">
+          </div>
+          <div class="mstory">
+            <p>"Turning commercial briefs into something worth looking at twice."</p>
+          </div>
+          <div class="mgrid">
+            <div class="cell"><img src="https://picsum.photos/seed/vc-cine-6/500/620"></div>
+            <div class="cell"><img src="https://picsum.photos/seed/vc-cine-7/500/620"></div>
+          </div>
+          <div class="mfoot">© Victor Low / Victorado Creative</div>
+          <div class="sticky-cta">✉ Enquire Now</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note"><b>Note:</b> This direction has the highest image-quality requirements — it needs Victor's carefully selected, high-contrast black-and-white / dark-toned finals to achieve the intended effect; placeholders here only suggest composition and tonal range. Left/right arrow switching is click-triggered, not autoplay, respecting the user's active browsing habits.</p>
+
+</body>
+</html>
